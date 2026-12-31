@@ -1,0 +1,40 @@
+# Local build and IDE state
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.app/
+*.xcarchive/
+*.xcresult/
+*.ipa
+*.dmg
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Local signing and deployment
+*.p12
+*.cer
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.xcconfig
+.env
+.env.*
+*.private.*
+
+# Personal subscriptions, artwork and media caches
+*.m3u
+*.m3u8
+Resources/Snapshots/
+*.ts
+*.m4s
+*.mp4
+!Docs/Showcase/LumaDialTV.mp4
+*.mov
+*.heic
+subscriptions.json

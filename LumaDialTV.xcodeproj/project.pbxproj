@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D93FF807FC20ABA8E055C6 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1958B0E408B75F17A6F47BDE /* Playlist.swift */; };
+		20D4AF9765E7E98BF9FE6F6B /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */; };
+		24454FAB6491363EA0900692 /* LumaDialTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */; };
+		2C904FAB6235454CE64AA1B9 /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10649A68739B51445DF22ECC /* Share.swift */; };
+		4573BE96BF149E6A8458FCA8 /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10649A68739B51445DF22ECC /* Share.swift */; };
+		4CDB34096F6C485AB8A1FF4A /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1958B0E408B75F17A6F47BDE /* Playlist.swift */; };
+		50562A609D463C62F937A2F2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E4E4C3D7A400362136344D2D /* Foundation.framework */; };
+		6AEF033F5DC685BB7ECE25DE /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B736DDEA2D5A691305621E6 /* Cocoa.framework */; };
+		6E380E8D89A2D697E197E5CE /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */; };
+		75A7F977089AF8535669E4FB /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE82993099A45EA369AE73E /* Library.swift */; };
+		85215912C31E923A80D0B098 /* Mac.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 60527C882213784C2BF2DCC0 /* Mac.xcassets */; };
+		891AC67C60E336C42024DC41 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60480C4B84A4DE7C20B17B5 /* Design.swift */; };
+		8DD93F3C39FB8028E268821F /* LumaDialTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */; };
+		9656AA2AB8628A206090247B /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A89929709C903883816C5E /* Player.swift */; };
+		A093451BBACA3105EBFB19B7 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0611442CF2DB024E9B535C27 /* Storage.swift */; };
+		A1F951EE0E53E7912096F6C4 /* TV.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D8E70040635738439FACD58C /* TV.xcassets */; };
+		A763BA5ABA98F02BFEAF0D44 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FB0871E84E8F1AB976F1E3 /* Store.swift */; };
+		B3EB6402544365E72549046E /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A89929709C903883816C5E /* Player.swift */; };
+		B913A5922DD037667DBB1444 /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */; };
+		BDFB8FF624E5DEA300FA3A0B /* Official.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5226D88D9896900526BB7A2 /* Official.swift */; };
+		C1E951AB640164046C14E3D9 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0611442CF2DB024E9B535C27 /* Storage.swift */; };
+		C3789E7A09068EC0FCD522F0 /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */; };
+		C7E2749D849345EC7B8350C9 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60480C4B84A4DE7C20B17B5 /* Design.swift */; };
+		CC028854A634DED71BD22472 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FB0871E84E8F1AB976F1E3 /* Store.swift */; };
+		D08C5778BFA560120ED96CC0 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE82993099A45EA369AE73E /* Library.swift */; };
+		DA1064507F47AF423A1ACBB3 /* ChannelStill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5BFAEAF486A7C98172DCE7 /* ChannelStill.swift */; };
+		F1C77539387BF5C5B0BC7E47 /* ChannelStill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5BFAEAF486A7C98172DCE7 /* ChannelStill.swift */; };
+		F5437FC0CAD1A0D006B94AED /* Official.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5226D88D9896900526BB7A2 /* Official.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0611442CF2DB024E9B535C27 /* Storage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		0B736DDEA2D5A691305621E6 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		10649A68739B51445DF22ECC /* Share.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Share.swift; sourceTree = "<group>"; };
+		17A89929709C903883816C5E /* Player.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		1958B0E408B75F17A6F47BDE /* Playlist.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
+		2C5BFAEAF486A7C98172DCE7 /* ChannelStill.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChannelStill.swift; sourceTree = "<group>"; };
+		36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Sources.swift; sourceTree = "<group>"; };
+		380C4411CC428534A98E46F2 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3C74DE559305ABB2522F784D /* LumaDialTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaDialTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		48FB0871E84E8F1AB976F1E3 /* Store.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		60527C882213784C2BF2DCC0 /* Mac.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Mac.xcassets; sourceTree = "<group>"; };
+		6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LumaDialTV.swift; sourceTree = "<group>"; };
+		939B2C8B24AB6BFA6C438403 /* LumaDialMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaDialMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BFE82993099A45EA369AE73E /* Library.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		D60480C4B84A4DE7C20B17B5 /* Design.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		D8E70040635738439FACD58C /* TV.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = TV.xcassets; sourceTree = "<group>"; };
+		E4E4C3D7A400362136344D2D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F5226D88D9896900526BB7A2 /* Official.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Official.swift; sourceTree = "<group>"; };
+		FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		111DA920D59AD8A606D5E106 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6AEF033F5DC685BB7ECE25DE /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFF7792E0DD72B0177BBC8C9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50562A609D463C62F937A2F2 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		27299D1A0F954274B7E39CE7 = {
+			isa = PBXGroup;
+			children = (
+				C1A5DE3A33A4AC1F6D3374C1 /* Products */,
+				75C22593CA1D4DB97E88B21F /* Frameworks */,
+				B092CA5B1FA908EBC9908158 /* App */,
+				E08E26962D7D6BA842A3771D /* Core */,
+				D22ADE3D1A1877388C30ADA1 /* Resources */,
+			);
+			sourceTree = "<group>";
+		};
+		7152BAE1562D4E09C49AD84D /* tvOS */ = {
+			isa = PBXGroup;
+			children = (
+				E4E4C3D7A400362136344D2D /* Foundation.framework */,
+			);
+			name = tvOS;
+			sourceTree = "<group>";
+		};
+		75C22593CA1D4DB97E88B21F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7152BAE1562D4E09C49AD84D /* tvOS */,
+				E9BBA6D5F033ED21F8E8DA25 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B092CA5B1FA908EBC9908158 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */,
+				2C5BFAEAF486A7C98172DCE7 /* ChannelStill.swift */,
+				D60480C4B84A4DE7C20B17B5 /* Design.swift */,
+				6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */,
+				F5226D88D9896900526BB7A2 /* Official.swift */,
+				17A89929709C903883816C5E /* Player.swift */,
+				10649A68739B51445DF22ECC /* Share.swift */,
+				36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */,
+				0611442CF2DB024E9B535C27 /* Storage.swift */,
+				48FB0871E84E8F1AB976F1E3 /* Store.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		C1A5DE3A33A4AC1F6D3374C1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3C74DE559305ABB2522F784D /* LumaDialTV.app */,
+				939B2C8B24AB6BFA6C438403 /* LumaDialMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D22ADE3D1A1877388C30ADA1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				380C4411CC428534A98E46F2 /* Info.plist */,
+				D8E70040635738439FACD58C /* TV.xcassets */,
+				60527C882213784C2BF2DCC0 /* Mac.xcassets */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E08E26962D7D6BA842A3771D /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BFE82993099A45EA369AE73E /* Library.swift */,
+				1958B0E408B75F17A6F47BDE /* Playlist.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E9BBA6D5F033ED21F8E8DA25 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				0B736DDEA2D5A691305621E6 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A853C2E41A544541F7FB007B /* LumaDialMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 37A51A828F0EE818833A611F /* Build configuration list for PBXNativeTarget "LumaDialMac" */;
+			buildPhases = (
+				1B98AE55400960612EE894F1 /* Sources */,
+				111DA920D59AD8A606D5E106 /* Frameworks */,
+				364A655463AD76D11B656F08 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LumaDialMac;
+			productName = LumaDialMac;
+			productReference = 939B2C8B24AB6BFA6C438403 /* LumaDialMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ADE081646AF0E14D7B441A10 /* LumaDialTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DF16162C5991B0CC0B6EAEC0 /* Build configuration list for PBXNativeTarget "LumaDialTV" */;
+			buildPhases = (
+				24911968C4CC675CF5A70871 /* Sources */,
+				CFF7792E0DD72B0177BBC8C9 /* Frameworks */,
+				29DE39264091A159E4283686 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LumaDialTV;
+			productName = LumaDialTV;
+			productReference = 3C74DE559305ABB2522F784D /* LumaDialTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7CBBACF31722D485A0739E22 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1300;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = FF213C7B3741EDCD50008899 /* Build configuration list for PBXProject "LumaDialTV" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 27299D1A0F954274B7E39CE7;
+			productRefGroup = C1A5DE3A33A4AC1F6D3374C1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ADE081646AF0E14D7B441A10 /* LumaDialTV */,
+				A853C2E41A544541F7FB007B /* LumaDialMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		29DE39264091A159E4283686 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1F951EE0E53E7912096F6C4 /* TV.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		364A655463AD76D11B656F08 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85215912C31E923A80D0B098 /* Mac.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B98AE55400960612EE894F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3789E7A09068EC0FCD522F0 /* Browser.swift in Sources */,
+				F1C77539387BF5C5B0BC7E47 /* ChannelStill.swift in Sources */,
+				C7E2749D849345EC7B8350C9 /* Design.swift in Sources */,
+				24454FAB6491363EA0900692 /* LumaDialTV.swift in Sources */,
+				BDFB8FF624E5DEA300FA3A0B /* Official.swift in Sources */,
+				B3EB6402544365E72549046E /* Player.swift in Sources */,
+				2C904FAB6235454CE64AA1B9 /* Share.swift in Sources */,
+				6E380E8D89A2D697E197E5CE /* Sources.swift in Sources */,
+				C1E951AB640164046C14E3D9 /* Storage.swift in Sources */,
+				CC028854A634DED71BD22472 /* Store.swift in Sources */,
+				D08C5778BFA560120ED96CC0 /* Library.swift in Sources */,
+				4CDB34096F6C485AB8A1FF4A /* Playlist.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24911968C4CC675CF5A70871 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20D4AF9765E7E98BF9FE6F6B /* Browser.swift in Sources */,
+				DA1064507F47AF423A1ACBB3 /* ChannelStill.swift in Sources */,
+				891AC67C60E336C42024DC41 /* Design.swift in Sources */,
+				8DD93F3C39FB8028E268821F /* LumaDialTV.swift in Sources */,
+				F5437FC0CAD1A0D006B94AED /* Official.swift in Sources */,
+				9656AA2AB8628A206090247B /* Player.swift in Sources */,
+				4573BE96BF149E6A8458FCA8 /* Share.swift in Sources */,
+				B913A5922DD037667DBB1444 /* Sources.swift in Sources */,
+				A093451BBACA3105EBFB19B7 /* Storage.swift in Sources */,
+				A763BA5ABA98F02BFEAF0D44 /* Store.swift in Sources */,
+				75A7F977089AF8535669E4FB /* Library.swift in Sources */,
+				01D93FF807FC20ABA8E055C6 /* Playlist.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		15985DCBD745EEF7FD6588B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = TVIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.lumadial.tv;
+				PRODUCT_NAME = LumaDialTV;
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		260221944F167165BF211B27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.lumadial.mac;
+				PRODUCT_NAME = LumaDialMac;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		33F2A60FC0959ACFBB063C10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		836DC8824F9B35F5EAA51E8A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CE809B52FE81F59FC8979285 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = TVIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.lumadial.tv;
+				PRODUCT_NAME = LumaDialTV;
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D7BD012FFD3CFB9F3E166D1B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.lumadial.mac;
+				PRODUCT_NAME = LumaDialMac;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		37A51A828F0EE818833A611F /* Build configuration list for PBXNativeTarget "LumaDialMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D7BD012FFD3CFB9F3E166D1B /* Release */,
+				260221944F167165BF211B27 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DF16162C5991B0CC0B6EAEC0 /* Build configuration list for PBXNativeTarget "LumaDialTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CE809B52FE81F59FC8979285 /* Release */,
+				15985DCBD745EEF7FD6588B2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF213C7B3741EDCD50008899 /* Build configuration list for PBXProject "LumaDialTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				33F2A60FC0959ACFBB063C10 /* Debug */,
+				836DC8824F9B35F5EAA51E8A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7CBBACF31722D485A0739E22 /* Project object */;
+}
