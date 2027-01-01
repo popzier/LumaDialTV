@@ -216,7 +216,25 @@ struct Library {
     }
 }
 
+enum ChannelCategory: String, CaseIterable, Identifiable {
+    case central = "央视", provincial = "卫视", other = "其他频道"
+    var id: Self { self }
+
+    static func sections(_ channels: [Channel]) -> [(category: ChannelCategory, channels: [Channel])] {
+        allCases.compactMap { category in
+            let entries = channels.filter { $0.category == category }
+            return entries.isEmpty ? nil : (category, entries)
+        }
+    }
+}
+
 extension Channel {
+    var category: ChannelCategory {
+        if isCCTV { return .central }
+        if title.contains("卫视") || group.contains("卫视") || group.contains("省台") { return .provincial }
+        return .other
+    }
+
     var isCCTV: Bool {
         let key = title.uppercased().replacingOccurrences(of: " ", with: "")
         return key.hasPrefix("CCTV") || key.hasPrefix("央视") || key.hasPrefix("中央")

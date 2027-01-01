@@ -83,7 +83,7 @@ If a player accepts only one subscription, open the share panel on the Mac and e
 
 ## More features
 
-- Search by name or filter by source and group. Channel navigation follows the filtered list.
+- The Live page groups CCTV, provincial satellite stations and other channels, with a count for each section. Search by name or filter by source and group. Channel navigation follows the visible order.
 - Save favorites and keep the last successful channel list when a refresh fails.
 - Import multichannel M3U playlists, single HLS streams and relative URLs. The CCTV tab groups matching subscriptions and links to official web pages.
 - Native Liquid Glass on OS version 26 and later, with a fallback for earlier systems. The live player omits seeking controls.

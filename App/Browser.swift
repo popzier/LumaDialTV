@@ -76,7 +76,9 @@ struct Browser: View {
                     Text(emptyMessage).font(.ui(size: u(18))).foregroundStyle(Color.muted)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    grid(results, names: names)
+                    let ordered = tab == .all
+                        ? ChannelCategory.sections(results).flatMap(\.channels) : results
+                    grid(ordered, names: names)
                 }
             }
         }
@@ -120,35 +122,26 @@ struct Browser: View {
             let height = min(max(available.rounded(.down), u(central ? 102 : 62)), u(central ? 165 : 96))
             ScrollView {
                 LazyVGrid(columns: columns, spacing: rowGap) {
-                    ForEach(results) { item in
-                        let saved = store.library.settings.favorites.contains(item.id)
-                        let source = counts[item.title] == 1 ? nil : names[item.sourceID]
-                        Button {
-                            if options.editingStars { store.star(item) }
-                            else { playing = ChannelLineup(results, selected: item) }
-                        } label: {
-                            ChannelTile(channel: item, source: source, saved: saved,
-                                        editing: options.editingStars, central: central, height: height)
+                    if tab == .all {
+                        ForEach(ChannelCategory.sections(results), id: \.category) { section in
+                            Section {
+                                channelCards(section.channels, lineup: results, names: names,
+                                             counts: counts, central: central, height: height)
+                            } header: {
+                                HStack(alignment: .firstTextBaseline, spacing: u(9)) {
+                                    Text(section.category.rawValue)
+                                        .font(.ui(size: u(21), weight: .semibold))
+                                    Text("\(section.channels.count)")
+                                        .font(.ui(size: u(15))).foregroundStyle(.secondary)
+                                    Spacer()
+                                }
+                                .padding(.top, section.category == ChannelCategory.sections(results).first?.category ? 0 : u(12))
+                                .accessibilityAddTraits(.isHeader)
+                            }
                         }
-                        #if os(tvOS)
-                        .buttonStyle(.card)
-                        .buttonBorderShape(.roundedRectangle(radius: u(17)))
-                        .prefersDefaultFocus(item.id == results.first?.id, in: navigation)
-                        .onPlayPauseCommand {
-                            if !options.editingStars { playing = ChannelLineup(results, selected: item) }
-                        }
-                        #else
-                        .buttonStyle(TileStyle(selected: options.editingStars && saved, radius: 17))
-                        #endif
-                        .accessibilityLabel([item.title, source, saved ? "已收藏" : nil].compactMap { $0 }.joined(separator: "，"))
-                        .accessibilityHint(options.editingStars ? (saved ? "取消收藏" : "添加到收藏") : "播放频道")
-                        #if os(macOS)
-                        .help([item.title, names[item.sourceID], item.group].compactMap { $0 }.joined(separator: " · "))
-                        #endif
-                        .contextMenu {
-                            Button(saved ? "取消收藏" : "添加到收藏",
-                                   systemImage: saved ? "star.slash" : "star") { store.star(item) }
-                        }
+                    } else {
+                        channelCards(results, lineup: results, names: names,
+                                     counts: counts, central: central, height: height)
                     }
                 }
                 .padding(.vertical, u(7))
@@ -158,6 +151,40 @@ struct Browser: View {
             #endif
         }
         .id("\(options.query)-\(options.selectedID?.uuidString ?? "")-\(options.group ?? "")")
+    }
+
+    private func channelCards(_ channels: [Channel], lineup: [Channel], names: [UUID: String],
+                              counts: [String: Int], central: Bool, height: CGFloat) -> some View {
+        ForEach(channels) { item in
+            let saved = store.library.settings.favorites.contains(item.id)
+            let source = counts[item.title] == 1 ? nil : names[item.sourceID]
+            Button {
+                if options.editingStars { store.star(item) }
+                else { playing = ChannelLineup(lineup, selected: item) }
+            } label: {
+                ChannelTile(channel: item, source: source, saved: saved,
+                            editing: options.editingStars, central: central, height: height)
+            }
+            #if os(tvOS)
+            .buttonStyle(.card)
+            .buttonBorderShape(.roundedRectangle(radius: u(17)))
+            .prefersDefaultFocus(item.id == lineup.first?.id, in: navigation)
+            .onPlayPauseCommand {
+                if !options.editingStars { playing = ChannelLineup(lineup, selected: item) }
+            }
+            #else
+            .buttonStyle(TileStyle(selected: options.editingStars && saved, radius: 17))
+            #endif
+            .accessibilityLabel([item.title, source, saved ? "已收藏" : nil].compactMap { $0 }.joined(separator: "，"))
+            .accessibilityHint(options.editingStars ? (saved ? "取消收藏" : "添加到收藏") : "播放频道")
+            #if os(macOS)
+            .help([item.title, names[item.sourceID], item.group].compactMap { $0 }.joined(separator: " · "))
+            #endif
+            .contextMenu {
+                Button(saved ? "取消收藏" : "添加到收藏",
+                       systemImage: saved ? "star.slash" : "star") { store.star(item) }
+            }
+        }
     }
 
     private var emptyMessage: String {

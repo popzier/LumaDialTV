@@ -88,6 +88,20 @@ final class PlaylistTests: XCTestCase {
         XCTAssertEqual(lineup.id, session)
     }
 
+    func testHomepageCategoriesPreserveOrderAndOmitEmptySections() throws {
+        let channels = try parse("#EXTM3U\n#EXTINF:-1,浙江卫视\n1.m3u8\n#EXTINF:-1,CCTV-2 财经\n2.m3u8\n#EXTINF:-1,地方新闻\n3.m3u8\n#EXTINF:-1,CCTV-1 综合\n4.m3u8\n#EXTINF:-1,东方卫视\n5.m3u8")
+        let sections = ChannelCategory.sections(channels)
+        XCTAssertEqual(sections.map(\.category), [.central, .provincial, .other])
+        XCTAssertEqual(sections[0].channels.map(\.title), ["CCTV-2 财经", "CCTV-1 综合"])
+        XCTAssertEqual(sections[1].channels.map(\.title), ["浙江卫视", "东方卫视"])
+        let ordered = sections.flatMap(\.channels)
+        let playing = try XCTUnwrap(ChannelLineup(ordered, selected: ordered[1]))
+        XCTAssertEqual(playing.offset(by: 1).current.title, "浙江卫视")
+        XCTAssertEqual(ChannelCategory.sections([channels[0]]).map(\.category), [.provincial])
+        XCTAssertTrue(ChannelCategory.sections([]).isEmpty)
+        XCTAssertEqual(ChannelCategory.sections(channels.filter { $0.title.contains("新闻") }).map(\.category), [.other])
+    }
+
     func testNoChannelSwitchForSingleOrMissingChannel() throws {
         let all = try parse("#EXTM3U\n#EXTINF:-1,A\n1.m3u8\n#EXTINF:-1,B\n2.m3u8")
         XCTAssertNil(ChannelLineup([], selected: all[0]))
