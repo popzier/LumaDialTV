@@ -37,31 +37,14 @@
 - **黑色玻璃图标**　叠层标识、银色边缘高光，以及适用于 Apple TV 的前景和背景图层。设计素材见 [Design/](Design/)。
 - **可选动态背景**　支持导入本机无音轨视频。未配置时使用静态背景；仓库不包含 Apple 系统壁纸。[配置方法](Docs/Development.md#本机动态壁纸)
 
-<details>
-<summary>旧版遥控器交互演示</summary>
+## 实际运行效果
 
 <p align="center">
-  <img src="Docs/Showcase/LumaDialTV.gif" width="720" alt="旧版界面演示：浏览频道截图并确认换台">
+  <a href="Docs/Showcase/home.png"><img src="Docs/Showcase/home.png" width="49%" alt="新版主页：大圆角玻璃分组卡片与居中标签栏"></a>
+  <a href="Docs/Showcase/sources.png"><img src="Docs/Showcase/sources.png" width="49%" alt="新版订阅管理：收窄居中的透明列表"></a>
 </p>
 
-<p align="center">
-  <a href="Docs/Showcase/LumaDialTV.mp4">查看高清 MP4 · 12 秒</a><br>
-  <sub>旧版界面，仅供操作参考。录制于 tvOS 模拟器，使用本机生成的测试画面，不代表当前玻璃布局。</sub>
-</p>
-
-</details>
-
-<details>
-<summary>查看旧版界面截图</summary>
-
-<p align="center">
-  <a href="Docs/Showcase/welcome.png"><img src="Docs/Showcase/welcome.png" width="23%" alt="添加订阅"></a>
-  <a href="Docs/Showcase/channels.png"><img src="Docs/Showcase/channels.png" width="23%" alt="频道列表"></a>
-  <a href="Docs/Showcase/strip.png"><img src="Docs/Showcase/strip.png" width="23%" alt="滑动选台"></a>
-  <a href="Docs/Showcase/live.png"><img src="Docs/Showcase/live.png" width="23%" alt="全屏播放"></a>
-</p>
-
-</details>
+<p align="center"><sub>截图展示本机已配置的订阅和动态背景；开源版本不附带这些订阅与系统壁纸视频。</sub></p>
 
 ## 下载与测试
 
@@ -143,7 +126,7 @@ bash Scripts/build.sh tv
 | [Design/](Design/) | 玻璃标识原图与生成说明 |
 | [Scripts/](Scripts/) | 构建、测试和资源生成工具 |
 | [Tests/](Tests/) | 核心逻辑的单元测试 |
-| [Docs/](Docs/) | 使用指南、架构、开发说明和演示 |
+| [Docs/](Docs/) | 使用指南、架构、开发说明和模拟器截图 |
 
 ## 参与贡献
 

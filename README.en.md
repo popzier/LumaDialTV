@@ -37,31 +37,14 @@
 - **Black glass icon.** Layered panes, silver rim reflections and separate foreground and background layers for Apple TV. See [Design/](Design/) for the source artwork.
 - **Optional motion background.** Supply your own silent local video, or use the static fallback. Apple system wallpapers are excluded. See the [setup guide](Docs/Development.md#本机动态壁纸).
 
-<details>
-<summary>Earlier remote-control demo</summary>
+## App in action
 
 <p align="center">
-  <img src="Docs/Showcase/LumaDialTV.gif" width="720" alt="Earlier interface showing thumbnail browsing and channel confirmation">
+  <a href="Docs/Showcase/home.png"><img src="Docs/Showcase/home.png" width="49%" alt="Current home screen with rounded glass collection cards and centered tabs"></a>
+  <a href="Docs/Showcase/sources.png"><img src="Docs/Showcase/sources.png" width="49%" alt="Current subscription screen with a narrower centered glass list"></a>
 </p>
 
-<p align="center">
-  <a href="Docs/Showcase/LumaDialTV.mp4">Watch in 1080p · 12 seconds</a><br>
-  <sub>Earlier interface, for interaction reference only. Recorded in the tvOS simulator with local test patterns; it does not show the current glass layout.</sub>
-</p>
-
-</details>
-
-<details>
-<summary>View earlier interface screenshots</summary>
-
-<p align="center">
-  <a href="Docs/Showcase/welcome.png"><img src="Docs/Showcase/welcome.png" width="23%" alt="Welcome"></a>
-  <a href="Docs/Showcase/channels.png"><img src="Docs/Showcase/channels.png" width="23%" alt="Channel grid"></a>
-  <a href="Docs/Showcase/strip.png"><img src="Docs/Showcase/strip.png" width="23%" alt="Channel strip"></a>
-  <a href="Docs/Showcase/live.png"><img src="Docs/Showcase/live.png" width="23%" alt="Playback"></a>
-</p>
-
-</details>
+<p align="center"><sub>Screenshots show locally configured subscriptions and a motion background; the open-source version includes neither these subscriptions nor the system wallpaper video.</sub></p>
 
 ## Try it
 
@@ -143,7 +126,7 @@ The integration test needs Python 3 and FFmpeg. It serves temporary HLS streams 
 | [Design/](Design/) | Glass mark artwork and generation notes |
 | [Scripts/](Scripts/) | Builds, tests and asset generation |
 | [Tests/](Tests/) | Core unit tests |
-| [Docs/](Docs/) | Usage, development and architecture guides in Chinese, screenshots and video |
+| [Docs/](Docs/) | Usage, development and architecture guides in Chinese, simulator screenshots |
 
 ## Contributing
 
