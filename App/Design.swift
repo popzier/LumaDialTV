@@ -114,7 +114,7 @@ struct GlassGroup<Content: View>: View {
 }
 
 enum SectionTab: String, Identifiable, CaseIterable {
-    case all = "直播", starred = "收藏", sources = "订阅源"
+    case all = "直播", bilibili = "哔哩哔哩", starred = "收藏", sources = "订阅源"
     var id: Self { self }
 }
 

@@ -10,13 +10,17 @@
 		01D93FF807FC20ABA8E055C6 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1958B0E408B75F17A6F47BDE /* Playlist.swift */; };
 		20D4AF9765E7E98BF9FE6F6B /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */; };
 		24454FAB6491363EA0900692 /* LumaDialTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */; };
+		2724E9F1075E9C146940D858 /* BiliVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44021DEC31D5B51DF4285489 /* BiliVideo.swift */; };
 		2C904FAB6235454CE64AA1B9 /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10649A68739B51445DF22ECC /* Share.swift */; };
 		4573BE96BF149E6A8458FCA8 /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10649A68739B51445DF22ECC /* Share.swift */; };
 		4CDB34096F6C485AB8A1FF4A /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1958B0E408B75F17A6F47BDE /* Playlist.swift */; };
 		50562A609D463C62F937A2F2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E4E4C3D7A400362136344D2D /* Foundation.framework */; };
+		65C4704ADC73AFE330A2DDF8 /* Bilibili.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC274F6CBCA3B1AC1C7321C8 /* Bilibili.swift */; };
+		6837ECB9419FE90E83A5D6A3 /* BiliVideos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97FE0A1ECE190F19F6D50134 /* BiliVideos.swift */; };
 		6AEF033F5DC685BB7ECE25DE /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B736DDEA2D5A691305621E6 /* Cocoa.framework */; };
 		6E380E8D89A2D697E197E5CE /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */; };
 		75A7F977089AF8535669E4FB /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE82993099A45EA369AE73E /* Library.swift */; };
+		8287AC7D171765C4F9B2DBCD /* BiliVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44021DEC31D5B51DF4285489 /* BiliVideo.swift */; };
 		85215912C31E923A80D0B098 /* Mac.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 60527C882213784C2BF2DCC0 /* Mac.xcassets */; };
 		891AC67C60E336C42024DC41 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60480C4B84A4DE7C20B17B5 /* Design.swift */; };
 		8DD93F3C39FB8028E268821F /* LumaDialTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */; };
@@ -31,10 +35,14 @@
 		C3789E7A09068EC0FCD522F0 /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */; };
 		C7E2749D849345EC7B8350C9 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60480C4B84A4DE7C20B17B5 /* Design.swift */; };
 		CC028854A634DED71BD22472 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FB0871E84E8F1AB976F1E3 /* Store.swift */; };
+		CF136057D6F955FEAF3B1E72 /* BiliAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04E71A9520A895161F8B796 /* BiliAPI.swift */; };
 		D08C5778BFA560120ED96CC0 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE82993099A45EA369AE73E /* Library.swift */; };
+		D7A98DBC1BB96C0268E170C2 /* Bilibili.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC274F6CBCA3B1AC1C7321C8 /* Bilibili.swift */; };
 		DA1064507F47AF423A1ACBB3 /* ChannelStill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5BFAEAF486A7C98172DCE7 /* ChannelStill.swift */; };
+		E877731A81246A8C914EA124 /* BiliAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04E71A9520A895161F8B796 /* BiliAPI.swift */; };
 		F1C77539387BF5C5B0BC7E47 /* ChannelStill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5BFAEAF486A7C98172DCE7 /* ChannelStill.swift */; };
 		F5437FC0CAD1A0D006B94AED /* Official.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5226D88D9896900526BB7A2 /* Official.swift */; };
+		FFC516225AB9AECB70D21FBB /* BiliVideos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97FE0A1ECE190F19F6D50134 /* BiliVideos.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,15 +55,19 @@
 		36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Sources.swift; sourceTree = "<group>"; };
 		380C4411CC428534A98E46F2 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3C74DE559305ABB2522F784D /* LumaDialTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaDialTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		44021DEC31D5B51DF4285489 /* BiliVideo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliVideo.swift; sourceTree = "<group>"; };
 		48FB0871E84E8F1AB976F1E3 /* Store.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		60527C882213784C2BF2DCC0 /* Mac.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Mac.xcassets; sourceTree = "<group>"; };
 		6B79B0E8ED5CC4315DBCB71C /* LumaDialTV.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LumaDialTV.swift; sourceTree = "<group>"; };
 		939B2C8B24AB6BFA6C438403 /* LumaDialMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaDialMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		97FE0A1ECE190F19F6D50134 /* BiliVideos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliVideos.swift; sourceTree = "<group>"; };
+		B04E71A9520A895161F8B796 /* BiliAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliAPI.swift; sourceTree = "<group>"; };
 		BFE82993099A45EA369AE73E /* Library.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		D60480C4B84A4DE7C20B17B5 /* Design.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
 		D8E70040635738439FACD58C /* TV.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = TV.xcassets; sourceTree = "<group>"; };
 		E4E4C3D7A400362136344D2D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		F5226D88D9896900526BB7A2 /* Official.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Official.swift; sourceTree = "<group>"; };
+		FC274F6CBCA3B1AC1C7321C8 /* Bilibili.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Bilibili.swift; sourceTree = "<group>"; };
 		FFFB87E5F2EA47FCDC0EA991 /* Browser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -120,6 +132,8 @@
 				36A28ACC62EB0CAD7D84F6F3 /* Sources.swift */,
 				0611442CF2DB024E9B535C27 /* Storage.swift */,
 				48FB0871E84E8F1AB976F1E3 /* Store.swift */,
+				FC274F6CBCA3B1AC1C7321C8 /* Bilibili.swift */,
+				97FE0A1ECE190F19F6D50134 /* BiliVideos.swift */,
 			);
 			name = App;
 			path = App;
@@ -150,6 +164,8 @@
 			children = (
 				BFE82993099A45EA369AE73E /* Library.swift */,
 				1958B0E408B75F17A6F47BDE /* Playlist.swift */,
+				B04E71A9520A895161F8B796 /* BiliAPI.swift */,
+				44021DEC31D5B51DF4285489 /* BiliVideo.swift */,
 			);
 			name = Core;
 			path = Core;
@@ -265,6 +281,10 @@
 				CC028854A634DED71BD22472 /* Store.swift in Sources */,
 				D08C5778BFA560120ED96CC0 /* Library.swift in Sources */,
 				4CDB34096F6C485AB8A1FF4A /* Playlist.swift in Sources */,
+				D7A98DBC1BB96C0268E170C2 /* Bilibili.swift in Sources */,
+				CF136057D6F955FEAF3B1E72 /* BiliAPI.swift in Sources */,
+				6837ECB9419FE90E83A5D6A3 /* BiliVideos.swift in Sources */,
+				8287AC7D171765C4F9B2DBCD /* BiliVideo.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -284,6 +304,10 @@
 				A763BA5ABA98F02BFEAF0D44 /* Store.swift in Sources */,
 				75A7F977089AF8535669E4FB /* Library.swift in Sources */,
 				01D93FF807FC20ABA8E055C6 /* Playlist.swift in Sources */,
+				65C4704ADC73AFE330A2DDF8 /* Bilibili.swift in Sources */,
+				E877731A81246A8C914EA124 /* BiliAPI.swift in Sources */,
+				FFC516225AB9AECB70D21FBB /* BiliVideos.swift in Sources */,
+				2724E9F1075E9C146940D858 /* BiliVideo.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

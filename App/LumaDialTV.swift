@@ -45,6 +45,7 @@ struct EditorItem: Identifiable {
 
 struct Home: View {
     @EnvironmentObject private var store: Store
+    @StateObject private var bili = BiliModel()
     @Namespace private var navigation
     #if targetEnvironment(simulator)
     @State private var tab: SectionTab = .all
@@ -68,7 +69,9 @@ struct Home: View {
                     #endif
                     .padding(.bottom, u(31))
                 Group {
-                    if tab == .sources {
+                    if tab == .bilibili {
+                        BiliScreen(model: bili)
+                    } else if tab == .sources {
                         Sources(editor: $editor)
                     } else if tab == .all && store.library.settings.sources.isEmpty && !options.sites {
                         welcome
@@ -149,7 +152,7 @@ struct Home: View {
                 #endif
                 if tab == .sources {
                     SourceActions(editor: $editor)
-                } else if !store.library.settings.sources.isEmpty {
+                } else if tab != .bilibili && !store.library.settings.sources.isEmpty {
                     ChannelActions(tab: tab, options: $options)
                 }
             }.frame(maxWidth: .infinity, alignment: .trailing)

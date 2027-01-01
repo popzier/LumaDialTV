@@ -115,12 +115,13 @@ struct Sources: View {
 
 #if os(tvOS)
 // Keep the form's focus surface separate from tvOS's keyboard text field.
-private struct TVSubscriptionEntry: View {
+struct TVGlassEntry: View {
     let title: String
     let placeholder: String
     @Binding var text: String
     var isURL = false
     var initiallyFocused = false
+    var onSubmit: (() -> Void)? = nil
     @FocusState private var focused: Bool
     @State private var keyboardRequest = 0
 
@@ -151,7 +152,7 @@ private struct TVSubscriptionEntry: View {
         .accessibilityValue(text.isEmpty ? placeholder : text)
         .accessibilityHint("按下打开键盘")
         .background {
-            TVKeyboardField(text: $text, request: keyboardRequest, title: title, isURL: isURL)
+            TVKeyboardField(text: $text, request: keyboardRequest, title: title, isURL: isURL, onSubmit: onSubmit, onEditingEnded: { focused = true })
                 .opacity(0.02).allowsHitTesting(false).accessibilityHidden(true)
         }
     }
@@ -162,6 +163,8 @@ private struct TVKeyboardField: UIViewRepresentable {
     let request: Int
     let title: String
     let isURL: Bool
+    let onSubmit: (() -> Void)?
+    let onEditingEnded: () -> Void
 
     final class Field: UITextField {
         override var canBecomeFocused: Bool { false }
@@ -174,7 +177,7 @@ private struct TVKeyboardField: UIViewRepresentable {
         field.keyboardType = isURL ? .URL : .default
         field.autocorrectionType = .no
         field.autocapitalizationType = .none
-        field.returnKeyType = .done
+        field.returnKeyType = onSubmit == nil ? .done : .search
         field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
         return field
     }
@@ -185,6 +188,7 @@ private struct TVKeyboardField: UIViewRepresentable {
             context.coordinator.lastRequest = request
             // tvOS may keep the field as first responder after Back closes
             // its keyboard. Start a fresh session for every explicit press.
+            context.coordinator.acceptsSubmission = false
             field.resignFirstResponder()
             DispatchQueue.main.async { field.becomeFirstResponder() }
         }
@@ -196,10 +200,19 @@ private struct TVKeyboardField: UIViewRepresentable {
     final class Coordinator: NSObject, UITextFieldDelegate {
         var parent: TVKeyboardField
         var lastRequest = 0
+        var acceptsSubmission = false
         init(_ parent: TVKeyboardField) { self.parent = parent }
         @objc func changed(_ field: UITextField) { parent.text = field.text ?? "" }
-        func textFieldDidEndEditing(_ field: UITextField) {
+        func textFieldDidBeginEditing(_ field: UITextField) { acceptsSubmission = true }
+        func textFieldDidEndEditing(_ field: UITextField, reason: UITextField.DidEndEditingReason) {
             parent.text = field.text ?? ""
+            guard acceptsSubmission else { return }
+            acceptsSubmission = false
+            // tvOS's onscreen keyboard can commit without sending Return.
+            // Restore the entry's focus after either completion or cancellation.
+            let ended = parent.onEditingEnded
+            let submit = reason == .committed ? parent.onSubmit : nil
+            DispatchQueue.main.async { ended(); submit?() }
         }
         func textFieldShouldReturn(_ field: UITextField) -> Bool {
             field.resignFirstResponder()
@@ -264,14 +277,14 @@ struct Editor: View {
             Text(existing == nil ? "添加订阅" : "编辑订阅").font(.ui(size: u(26), weight: .bold))
             Text("订阅名称 · 选填").foregroundStyle(.white.opacity(0.78)).padding(.top, u(8))
             #if os(tvOS)
-            TVSubscriptionEntry(title: "订阅名称", placeholder: "默认使用订阅域名", text: $name, initiallyFocused: true)
+            TVGlassEntry(title: "订阅名称", placeholder: "默认使用订阅域名", text: $name, initiallyFocused: true)
                 .prefersDefaultFocus(true, in: editorFocus)
             #else
             TextField("订阅名称", text: $name, prompt: Text("默认使用订阅域名")).entryStyle()
             #endif
             Text("M3U / M3U8 地址").foregroundStyle(.white.opacity(0.78))
             #if os(tvOS)
-            TVSubscriptionEntry(title: "订阅链接", placeholder: "https://", text: $address, isURL: true)
+            TVGlassEntry(title: "订阅链接", placeholder: "https://", text: $address, isURL: true)
             #else
             TextField("订阅链接", text: $address, prompt: Text("https://"))
                 .entryStyle().onSubmit { submit() }

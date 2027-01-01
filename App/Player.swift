@@ -1,7 +1,7 @@
 import SwiftUI
 import AVKit
 
-private enum SlideEvent {
+enum SlideEvent {
     case moved(CGSize), released(CGSize, velocity: CGFloat), cancelled
 }
 
@@ -267,8 +267,31 @@ struct PlayerScreen: View {
 }
 
 private struct ChannelCarousel: View {
-    static var pitch: CGFloat { u(182) }
     let lineup: ChannelLineup
+    @Binding var track: ChannelSlide
+    let browse: (Int) -> Void
+    let confirm: () -> Void
+    var body: some View {
+        PlaybackCarousel(items: (0..<lineup.count).map { index in
+            let channel = lineup.offset(by: index - lineup.index).current
+            return PlaybackCarouselItem(title: channel.title, imageURL: nil, channel: channel)
+        }, currentIndex: lineup.index, track: $track, browse: browse, confirm: confirm)
+    }
+}
+
+struct PlaybackCarouselItem {
+    let title: String
+    let imageURL: URL?
+    var channel: Channel? = nil
+}
+
+struct PlaybackCarousel: View {
+    static var pitch: CGFloat { u(182) }
+    let items: [PlaybackCarouselItem]
+    let currentIndex: Int
+    var switchTitle = "换台"
+    var currentSymbol = "dot.radiowaves.left.and.right"
+    var titleIdentifier = "preview-title"
     @Binding var track: ChannelSlide
     let browse: (Int) -> Void
     let confirm: () -> Void
@@ -279,7 +302,7 @@ private struct ChannelCarousel: View {
             let now = CACurrentMediaTime()
             let position = track.position(at: now)
             let center = Int(position.rounded())
-            let target = lineup.offset(by: center)
+            let target = index(for: center)
             VStack(spacing: u(9)) {
                 strip(position: position, center: center)
                     .background {
@@ -295,8 +318,8 @@ private struct ChannelCarousel: View {
                     .padding(.horizontal, u(16))
                 #if os(tvOS)
                 HStack(spacing: u(14)) {
-                    Text("\(target.index + 1) / \(lineup.count)").monospacedDigit()
-                    Label(target.index == lineup.index ? "按中间收起" : "按中间换台", systemImage: "circle.circle")
+                    Text("\(target + 1) / \(items.count)").monospacedDigit()
+                    Label(target == currentIndex ? "按中间收起" : "按中间" + switchTitle, systemImage: "circle.circle")
                     Label("下滑收起", systemImage: "chevron.down")
                 }
                 .font(.ui(size: u(15), weight: .medium))
@@ -320,6 +343,10 @@ private struct ChannelCarousel: View {
         .foregroundStyle(.white)
     }
 
+    private func index(for offset: Int) -> Int {
+        (currentIndex + offset % items.count + items.count) % items.count
+    }
+
     private func strip(position: CGFloat, center: Int) -> some View {
         GeometryReader { area in
             let radius = Int(ceil(area.size.width / (2 * Self.pitch))) + 1
@@ -328,20 +355,21 @@ private struct ChannelCarousel: View {
             ZStack {
                 ForEach((center - radius)...(center + radius), id: \.self) { slot in
                     let distance = CGFloat(slot) - position
-                    let card = lineup.offset(by: slot)
+                    let cardIndex = index(for: slot)
+                    let card = items[cardIndex]
                     let selected = slot == center
                     let emphasis = max(0, 1 - abs(distance))
-                    let edge = CGFloat(lineup.count) * 0.5
+                    let edge = CGFloat(items.count) * 0.5
                     let visibility = min(1, max(0, edge + 0.5 - abs(distance)))
                     if visibility > 0 {
-                        tile(card, selected: selected, emphasis: emphasis)
+                        tile(card, index: cardIndex, selected: selected, emphasis: emphasis)
                             .contentShape(Rectangle())
                             #if !os(tvOS)
                             .onTapGesture { if selected { confirm() } else { browse(slot - center) } }
                             .accessibilityElement(children: .combine)
                             .accessibilityAddTraits(.isButton)
-                            .accessibilityLabel(card.current.title)
-                            .accessibilityHint(selected ? "确认选择" : "预览频道")
+                            .accessibilityLabel(card.title)
+                            .accessibilityHint(selected ? "确认选择" : "预览")
                             .accessibilityIdentifier(selected ? "channel-preview-center" : "channel-preview-side")
                             #endif
                             .opacity(visibility * (0.86 + 0.14 * emphasis))
@@ -359,10 +387,17 @@ private struct ChannelCarousel: View {
         .clipped()
     }
 
-    private func tile(_ card: ChannelLineup, selected: Bool, emphasis: CGFloat) -> some View {
+    private func tile(_ card: PlaybackCarouselItem, index: Int, selected: Bool, emphasis: CGFloat) -> some View {
         let shape = RoundedRectangle(cornerRadius: u(11), style: .continuous)
         return VStack(spacing: u(7)) {
-            ChannelStill(channel: card.current)
+            Group {
+                if let channel = card.channel { ChannelStill(channel: channel) }
+                else {
+                    AsyncImage(url: card.imageURL) { image in image.resizable().scaledToFill() } placeholder: {
+                        Color.night.overlay { Image(systemName: "play.rectangle").foregroundStyle(.secondary) }
+                    }
+                }
+            }
                 .frame(width: u(160), height: u(90))
                 .background(Color.night.overlay { Image(systemName: "tv").foregroundStyle(.secondary) })
                 .clipShape(shape)
@@ -373,14 +408,14 @@ private struct ChannelCarousel: View {
                         .strokeBorder(.white.opacity(emphasis), lineWidth: u(2.6))
                 }
             HStack(spacing: u(5)) {
-                if card.index == lineup.index {
-                    Image(systemName: "dot.radiowaves.left.and.right")
+                if index == currentIndex {
+                    Image(systemName: currentSymbol)
                         .foregroundStyle(.white)
-                        .accessibilityLabel("当前频道")
+                        .accessibilityLabel("正在播放")
                 }
-                Text(card.current.title)
+                Text(card.title)
                     .lineLimit(1).minimumScaleFactor(0.8)
-                    .accessibilityIdentifier(selected ? "preview-title" : "side-title")
+                    .accessibilityIdentifier(selected ? titleIdentifier : "side-title")
             }
             .font(.ui(size: u(15), weight: .semibold))
             .frame(width: u(164), height: u(20))
@@ -389,7 +424,7 @@ private struct ChannelCarousel: View {
 }
 
 #if os(macOS)
-private struct NativePlayer: NSViewRepresentable {
+struct NativePlayer: NSViewRepresentable {
     let player: AVPlayer
 
     func makeNSView(context: Context) -> AVPlayerView {
@@ -404,7 +439,7 @@ private struct NativePlayer: NSViewRepresentable {
     }
 }
 #else
-private struct NativePlayer: UIViewControllerRepresentable {
+struct NativePlayer: UIViewControllerRepresentable {
     let player: AVPlayer
 
     func makeUIViewController(context: Context) -> AVPlayerViewController {
@@ -431,7 +466,7 @@ private struct NativePlayer: UIViewControllerRepresentable {
 /// Keep focus on one surface for the lifetime of the player. In particular,
 /// selecting a card must not depend on a tap recognizer winning against AVKit
 /// or on a new focus update after every swipe.
-private struct RemoteInput: UIViewRepresentable {
+struct RemoteInput: UIViewRepresentable {
     let slide: (SlideEvent) -> Void
     let change: (ChannelLineup.Direction) -> Void
     let confirm: () -> Void
