@@ -9,8 +9,8 @@
 <h1 align="center">LumaDial TV</h1>
 
 <p align="center">
-  <strong>All your live TV playlists in one guide on Apple TV and Mac.</strong><br>
-  Press an arrow to change channels. Swipe to browse stills, then click the center to tune in.
+  <strong>A multi-source live TV player for Apple TV and Mac.</strong><br>
+  Open a subscription collection to play. Press arrows to tune, or swipe through stills and click to confirm.
 </p>
 
 <p align="center">
@@ -29,17 +29,30 @@
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
+## Interface and interaction
+
+- **Clear glass surfaces.** Rounded collection cards, translucent tabs and buttons, with subtle scale and brightness changes for focus. Native Liquid Glass on OS version 26 and later.
+- **Open a collection to play.** The Live page shows an icon, subscription name and channel count. Move focus across Live, Favorites and Sources to switch pages.
+- **Subscription management.** A centered list with individual enable, disable, refresh and removal actions. The tvOS glass editor preserves the background appearance and opens the system keyboard when an input is selected.
+- **Black glass icon.** Layered panes, silver rim reflections and separate foreground and background layers for Apple TV. See [Design/](Design/) for the source artwork.
+- **Optional motion background.** Supply your own silent local video, or use the static fallback. Apple system wallpapers are excluded. See the [setup guide](Docs/Development.md#本机动态壁纸).
+
+<details>
+<summary>Earlier remote-control demo</summary>
+
 <p align="center">
-  <img src="Docs/Showcase/LumaDialTV.gif" width="720" alt="Opening a channel, browsing the thumbnail strip and confirming a selection">
+  <img src="Docs/Showcase/LumaDialTV.gif" width="720" alt="Earlier interface showing thumbnail browsing and channel confirmation">
 </p>
 
 <p align="center">
   <a href="Docs/Showcase/LumaDialTV.mp4">Watch in 1080p · 12 seconds</a><br>
-  <sub>Recorded in the tvOS simulator with scripted input and local test patterns. The app UI is in Simplified Chinese.</sub>
+  <sub>Earlier interface, for interaction reference only. Recorded in the tvOS simulator with local test patterns; it does not show the current glass layout.</sub>
 </p>
 
+</details>
+
 <details>
-<summary>View four full-size screenshots</summary>
+<summary>View earlier interface screenshots</summary>
 
 <p align="center">
   <a href="Docs/Showcase/welcome.png"><img src="Docs/Showcase/welcome.png" width="23%" alt="Welcome"></a>
@@ -57,11 +70,11 @@
 | Apple TV | tvOS 17 | Run the `LumaDialTV` scheme on a paired Apple TV or a tvOS simulator |
 | Mac | macOS 14 | Run the `LumaDialMac` scheme with My Mac as the destination |
 
-The app starts with an empty library. Choose **添加订阅** (Add subscription), enter an M3U or M3U8 URL you have permission to use, and choose **验证并保存** (Validate and save). Repeat to combine more playlists. The repository includes no working channel subscriptions or broadcast images.
+The app starts with an empty library. Choose **添加订阅** (Add subscription), enter an M3U or M3U8 URL you have permission to use, and choose **验证并保存** (Validate and save). Repeat to add separate playback collections. The repository includes no working channel subscriptions or broadcast images.
 
 ## Apple TV
 
-Move focus left or right across the tabs to switch pages. Returning from the channel grid restores focus to the active tab.
+Move focus left or right across the tabs to switch pages. Returning from the content area restores focus to the active tab.
 
 | During playback | Siri Remote |
 | --- | --- |
@@ -83,10 +96,10 @@ If a player accepts only one subscription, open the share panel on the Mac and e
 
 ## More features
 
-- The Live page groups CCTV, provincial satellite stations and other channels, with a count for each section. Search by name or filter by source and group. Channel navigation follows the visible order.
+- The Live page groups enabled subscriptions into separate collections. Optional local CCTV and provincial presets share one collection when configured; these presets are not included in the repository. Open a collection to play its first channel. Channel navigation follows the filtered list inside the collection.
 - Save favorites and keep the last successful channel list when a refresh fails.
-- Import multichannel M3U playlists, single HLS streams and relative URLs. The CCTV tab groups matching subscriptions and links to official web pages.
-- Native Liquid Glass on OS version 26 and later, with a fallback for earlier systems. The live player omits seeking controls.
+- Import multichannel M3U playlists, single HLS streams and relative URLs. The Live menu links to official web pages.
+- Earlier systems use compatible fallback materials. The live player omits seeking controls.
 
 ## Get started
 
@@ -127,6 +140,7 @@ The integration test needs Python 3 and FFmpeg. It serves temporary HLS streams 
 | [App/](App/) | SwiftUI views, AVKit playback, remote input, thumbnails and local sharing |
 | [Core/](Core/) | Playlist parsing, channel navigation, favorites, momentum and export |
 | [Resources/](Resources/) | App icons and configuration |
+| [Design/](Design/) | Glass mark artwork and generation notes |
 | [Scripts/](Scripts/) | Builds, tests and asset generation |
 | [Tests/](Tests/) | Core unit tests |
 | [Docs/](Docs/) | Usage, development and architecture guides in Chinese, screenshots and video |

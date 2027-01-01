@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ChannelOptions {
+    var folderID: UUID?
     var selectedID: UUID?
     var group: String?
     var query = ""
@@ -24,8 +25,10 @@ struct ChannelActions: View {
             Action("", "magnifyingglass", selected: options.filtered) { options.showFilters = true }
                 .accessibilityLabel("搜索与筛选").help("搜索与筛选")
             MoreMenu(label: "更多频道操作") {
-                Button("管理收藏", systemImage: "star") { options.editingStars = true }
-                if tab == .cctv {
+                if tab == .starred || options.folderID != nil {
+                    Button("管理收藏", systemImage: "star") { options.editingStars = true }
+                }
+                if tab == .all {
                     Button("官方直播页", systemImage: "arrow.up.right.square") { options.sites = true }
                 }
             }
@@ -39,14 +42,16 @@ struct Browser: View {
     @Binding var playing: ChannelLineup?
     @Binding var options: ChannelOptions
     let navigation: Namespace.ID
+    @State private var lastFolderID: String?
+    @FocusState private var folderFocus: String?
 
     private var available: [Channel] {
         var entries = store.library.channels
         switch tab {
         case .starred: entries = entries.filter { store.library.settings.favorites.contains($0.id) }
-        case .cctv: entries = entries.filter(\.isCCTV)
         default: break
         }
+        if tab == .all, let id = options.folderID { entries = entries.filter { $0.sourceID == id } }
         if let id = options.selectedID { entries = entries.filter { $0.sourceID == id } }
         return entries
     }
@@ -60,32 +65,51 @@ struct Browser: View {
         }
         let names = Dictionary(uniqueKeysWithValues: store.library.active.map { ($0.id, $0.name) })
         VStack(alignment: .leading, spacing: u(12)) {
-            if tab == .cctv && (options.sites || !store.library.channels.contains(where: \.isCCTV)) {
+            if options.sites {
                 OfficialDirectory()
+            } else if tab == .all && options.folderID == nil {
+                if options.filtered {
+                    Action("清除筛选", "xmark") {
+                        options.selectedID = nil
+                        options.group = nil
+                        options.query = ""
+                    }
+                }
+                folders(results)
             } else {
+                if tab == .all, let id = options.folderID,
+                   let source = store.library.active.first(where: { $0.id == id }) {
+                    HStack(spacing: u(16)) {
+                        Action("直播", "chevron.backward") { closeFolder() }
+                        Text(source.name).font(.ui(size: u(23), weight: .semibold))
+                        Text("\(results.count) 个频道").font(.ui(size: u(16))).foregroundStyle(Color.muted)
+                        Spacer()
+                    }
+                }
                 if options.editingStars {
                     Text("选择频道即可添加或取消收藏").font(.ui(size: u(16))).foregroundStyle(Color.sea)
                 } else if options.filtered {
                     let description = [options.selectedID.flatMap { names[$0] }, options.group, options.query]
                         .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
                     Action(String(description.prefix(32)), "xmark", selected: true) {
-                        options = ChannelOptions()
+                        options.selectedID = nil
+                        options.group = nil
+                        options.query = ""
                     }.accessibilityLabel("清除筛选，\(description)")
                 }
                 if results.isEmpty {
                     Text(emptyMessage).font(.ui(size: u(18))).foregroundStyle(Color.muted)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    let ordered = tab == .all
-                        ? ChannelCategory.sections(results).flatMap(\.channels) : results
-                    grid(ordered, names: names)
+                    grid(results, names: names)
                 }
             }
         }
         #if os(tvOS)
-        .onExitCommand(perform: options.sites || options.editingStars || options.filtered ? dismissMode : nil)
+        .onExitCommand(perform: options.folderID != nil || options.sites || options.editingStars || options.filtered ? dismissMode : nil)
         #endif
         .onChange(of: store.library.active) { _, active in
+            if let id = options.folderID, !active.contains(where: { $0.id == id }) { closeFolder() }
             if let id = options.selectedID, !active.contains(where: { $0.id == id }) {
                 options.selectedID = nil
                 options.group = nil
@@ -100,13 +124,105 @@ struct Browser: View {
     private func dismissMode() {
         if options.sites { options.sites = false }
         else if options.editingStars { options.editingStars = false }
-        else { options = ChannelOptions() }
+        else if options.filtered {
+            options.selectedID = nil
+            options.group = nil
+            options.query = ""
+        } else { closeFolder() }
+    }
+
+    private func closeFolder() {
+        let previous = options.folderID
+        options.folderID = nil
+        options.editingStars = false
+        if let previous { lastFolderID = previous.uuidString; folderFocus = previous.uuidString }
+    }
+
+    private func folders(_ results: [Channel]) -> some View {
+        let sources = store.library.liveCollections.filter { source in
+            if let id = options.selectedID, !source.sourceIDs.contains(id) { return false }
+            return !options.filtered || results.contains(where: { source.sourceIDs.contains($0.sourceID) })
+                || (options.group == nil && source.name.localizedCaseInsensitiveContains(options.query))
+        }
+        return ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: u(330), maximum: u(420)), spacing: u(30))],
+                      alignment: .leading, spacing: u(30)) {
+                ForEach(sources) { source in
+                    collectionPanel(source, first: sources.first?.id)
+                }
+            }
+            .padding(.vertical, u(15)).padding(.horizontal, u(8))
+            if sources.isEmpty {
+                Text("没有符合条件的订阅源").font(.ui(size: u(18))).foregroundStyle(Color.muted)
+                    .padding(u(24))
+            }
+        }
+        #if os(tvOS)
+        .scrollClipDisabled()
+        #endif
+    }
+
+    private func collectionChannels(_ source: LiveCollection) -> [Channel] {
+        let query = source.name.localizedCaseInsensitiveContains(options.query) ? "" : options.query
+        return source.channels.filter { channel in
+            (options.selectedID == nil || channel.sourceID == options.selectedID) &&
+            (options.group == nil || channel.group == options.group) &&
+            (query.isEmpty || channel.title.localizedCaseInsensitiveContains(query)
+                || channel.group.localizedCaseInsensitiveContains(query))
+        }
+    }
+
+    private func startCollection(_ source: LiveCollection) {
+        let channels = collectionChannels(source)
+        guard let first = channels.first else {
+            store.alert = "该订阅没有可播放频道，请在订阅源中刷新，或调整筛选条件。"
+            return
+        }
+        lastFolderID = source.id
+        playing = ChannelLineup(channels, selected: first)
+    }
+
+    private func collectionPanel(_ source: LiveCollection, first: String?) -> some View {
+        let channels = collectionChannels(source)
+        return Button { startCollection(source) } label: {
+            HStack(spacing: u(23)) {
+                Image(systemName: "tv")
+                    .symbolRenderingMode(.hierarchical)
+                    .font(.ui(size: u(34), weight: .medium))
+                    .foregroundStyle(Color.ink)
+                    .frame(width: u(78), height: u(78))
+                    .background(.white.opacity(0.32), in: RoundedRectangle(cornerRadius: u(28), style: .continuous))
+                    .shadow(color: .black.opacity(0.14), radius: u(8), y: u(4))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: u(10)) {
+                    Text(source.name).font(.ui(size: u(24), weight: .semibold))
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                    Text("\(channels.count) 个频道")
+                        .font(.ui(size: u(17))).foregroundStyle(.white.opacity(0.78))
+                }
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(.white)
+            .padding(u(28))
+            .frame(minHeight: u(144))
+            .background(.white.opacity(0.01), in: RoundedRectangle(cornerRadius: u(56), style: .continuous))
+            .collectionGlass()
+        }
+        .buttonStyle(CollectionCardStyle())
+        .focusEffectDisabled()
+        .focused($folderFocus, equals: source.id)
+        #if os(tvOS)
+        .prefersDefaultFocus(source.id == (lastFolderID ?? first), in: navigation)
+        #endif
+        .accessibilityLabel(source.name + "，\(channels.count) 个频道")
+        .accessibilityHint("直接播放，方向键切换频道")
+        .accessibilityIdentifier("source-folder-" + source.id)
     }
 
     private func grid(_ results: [Channel], names: [UUID: String]) -> some View {
         // Show the source only where users need to distinguish matching names.
         let counts = results.reduce(into: [String: Int]()) { $0[$1.title, default: 0] += 1 }
-        let central = tab == .cctv
+        let central = false
         #if os(tvOS)
         // Keep the TV safe area intact. The focus engine can lift cards into the gutters.
         let gutter: CGFloat = 40
@@ -122,27 +238,8 @@ struct Browser: View {
             let height = min(max(available.rounded(.down), u(central ? 102 : 62)), u(central ? 165 : 96))
             ScrollView {
                 LazyVGrid(columns: columns, spacing: rowGap) {
-                    if tab == .all {
-                        ForEach(ChannelCategory.sections(results), id: \.category) { section in
-                            Section {
-                                channelCards(section.channels, lineup: results, names: names,
-                                             counts: counts, central: central, height: height)
-                            } header: {
-                                HStack(alignment: .firstTextBaseline, spacing: u(9)) {
-                                    Text(section.category.rawValue)
-                                        .font(.ui(size: u(21), weight: .semibold))
-                                    Text("\(section.channels.count)")
-                                        .font(.ui(size: u(15))).foregroundStyle(.secondary)
-                                    Spacer()
-                                }
-                                .padding(.top, section.category == ChannelCategory.sections(results).first?.category ? 0 : u(12))
-                                .accessibilityAddTraits(.isHeader)
-                            }
-                        }
-                    } else {
-                        channelCards(results, lineup: results, names: names,
-                                     counts: counts, central: central, height: height)
-                    }
+                    channelCards(results, lineup: results, names: names,
+                                 counts: counts, central: central, height: height)
                 }
                 .padding(.vertical, u(7))
             }
@@ -214,7 +311,7 @@ struct ChannelTile: View {
         let parts = channel.title.split(separator: " ", maxSplits: 1)
         let numbered = channel.title.hasPrefix("CCTV-") && parts.count == 2
         ZStack(alignment: central ? .bottomLeading : .leading) {
-            Color(rgb: 0x1F3045)
+            Color(rgb: 0x54565C)
             ChannelStill(channel: channel)
             LinearGradient(stops: [
                 .init(color: .black.opacity(0.85), location: 0),

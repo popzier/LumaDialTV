@@ -37,6 +37,7 @@ for list in Resources/CCTV.m3u Resources/Satellite.m3u; do
     if [[ -f "$list" ]]; then cp "$list" "$bundle/"; fi
 done
 if [[ -d Resources/Snapshots ]]; then cp -R Resources/Snapshots "$bundle/"; fi
+if [[ -f Resources/DesktopBackdrop.mov ]]; then cp Resources/DesktopBackdrop.mov "$bundle/"; fi
 codesign -fs - "$bundle"
 xcrun simctl install "$device" "$bundle"
 data_dir=$(xcrun simctl get_app_container "$device" org.example.lumadial.preview data)

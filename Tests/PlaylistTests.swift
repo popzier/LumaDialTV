@@ -88,18 +88,27 @@ final class PlaylistTests: XCTestCase {
         XCTAssertEqual(lineup.id, session)
     }
 
-    func testHomepageCategoriesPreserveOrderAndOmitEmptySections() throws {
-        let channels = try parse("#EXTM3U\n#EXTINF:-1,浙江卫视\n1.m3u8\n#EXTINF:-1,CCTV-2 财经\n2.m3u8\n#EXTINF:-1,地方新闻\n3.m3u8\n#EXTINF:-1,CCTV-1 综合\n4.m3u8\n#EXTINF:-1,东方卫视\n5.m3u8")
-        let sections = ChannelCategory.sections(channels)
-        XCTAssertEqual(sections.map(\.category), [.central, .provincial, .other])
-        XCTAssertEqual(sections[0].channels.map(\.title), ["CCTV-2 财经", "CCTV-1 综合"])
-        XCTAssertEqual(sections[1].channels.map(\.title), ["浙江卫视", "东方卫视"])
-        let ordered = sections.flatMap(\.channels)
-        let playing = try XCTUnwrap(ChannelLineup(ordered, selected: ordered[1]))
-        XCTAssertEqual(playing.offset(by: 1).current.title, "浙江卫视")
-        XCTAssertEqual(ChannelCategory.sections([channels[0]]).map(\.category), [.provincial])
-        XCTAssertTrue(ChannelCategory.sections([]).isEmpty)
-        XCTAssertEqual(ChannelCategory.sections(channels.filter { $0.title.contains("新闻") }).map(\.category), [.other])
+    func testBuiltInCollectionsMergeAndKeepOtherSourcesSeparate() throws {
+        let central = TestList.central.source()
+        let satellite = TestList.satellite.source()
+        var library = Library()
+        for source in [satellite, a, central] {
+            let channel = try parse("#EXTM3U\n#EXTINF:-1,\(source.name)\nhttps://example.org/\(source.id).m3u8", source)
+            try library.save(source, result: Snapshot(channels: channel))
+        }
+        let collections = library.liveCollections
+        XCTAssertEqual(collections.count, 2)
+        XCTAssertEqual(collections[0].name, "央视与卫视")
+        XCTAssertEqual(collections[0].channels.map(\.sourceID), [central.id, satellite.id])
+        XCTAssertEqual(collections[1].sourceIDs, [a.id])
+        let lineup = try XCTUnwrap(ChannelLineup(collections[0].channels, selected: collections[0].channels[0]))
+        XCTAssertEqual(lineup.offset(by: 1).current.sourceID, satellite.id)
+        library.settings.sources[0].enabled = false
+        let remaining = try XCTUnwrap(library.liveCollections.first { $0.id == collections[0].id })
+        XCTAssertEqual(remaining.channels.map(\.sourceID), [central.id])
+        library.remove(central)
+        XCTAssertEqual(library.liveCollections.count, 1)
+        XCTAssertEqual(library.liveCollections[0].sourceIDs, [a.id])
     }
 
     func testNoChannelSwitchForSingleOrMissingChannel() throws {

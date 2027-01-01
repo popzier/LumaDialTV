@@ -30,7 +30,7 @@ struct PlayerScreen: View {
                 VStack(spacing: u(18)) {
                     Image(systemName: "exclamationmark.triangle").font(.ui(size: u(34))).foregroundStyle(Color.warning)
                     Text(channel.title).font(.ui(size: u(24), weight: .bold))
-                    Text("暂时无法播放，请检查线路或尝试其他订阅。").font(.ui(size: u(17))).foregroundStyle(Color.muted)
+                    Text("暂时无法播放，请检查线路或尝试其他订阅。").font(.ui(size: u(17))).foregroundStyle(.white.opacity(0.72))
                     #if os(tvOS)
                     Action(track.isVisible ? "确认换台" : "重试", track.isVisible ? "checkmark" : "arrow.clockwise", primary: true) {
                         if track.isVisible { confirmPreview() } else { reload() }
@@ -375,7 +375,7 @@ private struct ChannelCarousel: View {
             HStack(spacing: u(5)) {
                 if card.index == lineup.index {
                     Image(systemName: "dot.radiowaves.left.and.right")
-                        .foregroundStyle(Color.sea)
+                        .foregroundStyle(.white)
                         .accessibilityLabel("当前频道")
                 }
                 Text(card.current.title)

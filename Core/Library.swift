@@ -216,25 +216,34 @@ struct Library {
     }
 }
 
-enum ChannelCategory: String, CaseIterable, Identifiable {
-    case central = "央视", provincial = "卫视", other = "其他频道"
-    var id: Self { self }
+struct LiveCollection: Identifiable {
+    let id: String
+    let name: String
+    let sourceIDs: Set<UUID>
+    let channels: [Channel]
+}
 
-    static func sections(_ channels: [Channel]) -> [(category: ChannelCategory, channels: [Channel])] {
-        allCases.compactMap { category in
-            let entries = channels.filter { $0.category == category }
-            return entries.isEmpty ? nil : (category, entries)
+extension Library {
+    var liveCollections: [LiveCollection] {
+        let bundled = TestList.allCases.flatMap { list in active.filter { $0.testList == list } }
+        let bundledIDs = Set(bundled.map(\.id))
+        let merged = LiveCollection(id: "central-and-satellite", name: "央视与卫视",
+                                    sourceIDs: bundledIDs,
+                                    channels: bundled.flatMap { snapshots[$0.id]?.channels ?? [] })
+        var result: [LiveCollection] = []
+        for source in active {
+            if bundledIDs.contains(source.id) {
+                if !result.contains(where: { $0.id == merged.id }) { result.append(merged) }
+            } else {
+                result.append(LiveCollection(id: source.id.uuidString, name: source.name,
+                                             sourceIDs: [source.id], channels: snapshots[source.id]?.channels ?? []))
+            }
         }
+        return result
     }
 }
 
 extension Channel {
-    var category: ChannelCategory {
-        if isCCTV { return .central }
-        if title.contains("卫视") || group.contains("卫视") || group.contains("省台") { return .provincial }
-        return .other
-    }
-
     var isCCTV: Bool {
         let key = title.uppercased().replacingOccurrences(of: " ", with: "")
         return key.hasPrefix("CCTV") || key.hasPrefix("央视") || key.hasPrefix("中央")

@@ -23,31 +23,30 @@ func paint(_ name: String, _ w: Int, _ h: Int, mode: String) {
         let gradient = CGGradient(colorsSpace:CGColorSpaceCreateDeviceRGB(),colors:[color(a),color(b)] as CFArray,locations:[0,1])!
         ctx.drawLinearGradient(gradient,start:s,end:e,options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])
     }
+    let tile = CGRect(x: -42, y: -42, width: 84, height: 84)
+    let outline = CGPath(roundedRect: tile, cornerWidth: 20, cornerHeight: 20, transform: nil)
     if mode == "mac" {
-        ctx.addPath(CGPath(roundedRect:CGRect(x:-42,y:-42,width:84,height:84),cornerWidth:20,cornerHeight:20,transform:nil))
+        ctx.addPath(outline)
         ctx.clip()
     }
     if mode != "front" && mode != "middle" {
-        gradient(0x17485B,0x111332,CGPoint(x:-35,y:47),CGPoint(x:31,y:-50))
-    }
-    if mode != "back" {
-        if mode == "mac" { ctx.scaleBy(x:0.86,y:0.86) }
-        for i in 0...1 {
-            if mode == "front" && i == 0 || mode == "middle" && i == 1 { continue }
+        gradient(0x303132, 0x020303, CGPoint(x: -25,y: 48), CGPoint(x: 20,y: -40))
+        if mode == "mac" {
             ctx.saveGState()
-            ctx.translateBy(x: -29 + CGFloat(i)*17, y: 0)
-            ctx.move(to: CGPoint(x:0,y:24))
-            ctx.addQuadCurve(to: CGPoint(x:8,y:29),control: CGPoint(x:0,y:34))
-            ctx.addLine(to: CGPoint(x:43,y:5))
-            ctx.addQuadCurve(to: CGPoint(x:43,y:-5),control: CGPoint(x:51,y:0))
-            ctx.addLine(to: CGPoint(x:8,y:-29))
-            ctx.addQuadCurve(to: CGPoint(x:0,y:-24),control: CGPoint(x:0,y:-34))
-            ctx.closePath()
+            ctx.addPath(outline)
+            ctx.setLineWidth(0.9)
+            ctx.replacePathWithStrokedPath()
             ctx.clip()
-            gradient(i == 0 ? 0x78FDE5 : 0xF1FFFB, i == 0 ? 0x0882AC : 0x54E8BF,
-                     CGPoint(x:2,y:28),CGPoint(x:19,y:-28))
+            gradient(0x9B9E9D, 0x222626, CGPoint(x: -40,y: 43), CGPoint(x: 32,y: -42))
             ctx.restoreGState()
         }
+    }
+    if mode != "back" && mode != "middle" {
+        let mark = NSImage(contentsOfFile: "Design/GlassMark.png")!
+        var rect = CGRect(origin: .zero, size: mark.size)
+        let cgMark = mark.cgImage(forProposedRect: &rect, context: nil, hints: nil)!
+        let height: CGFloat = mode == "mac" ? 76 : 88
+        ctx.draw(cgMark, in: CGRect(x: -height/2, y: -height/2, width: height, height: height))
     }
     NSGraphicsContext.restoreGraphicsState()
     try! image.representation(using:.png, properties:[:])!.write(to: URL(fileURLWithPath:name))
@@ -91,3 +90,10 @@ for (name, w, h, role) in [("Small",400,240,"primary-app-icon"),("Large",1280,76
     }
 }
 catalog(brand,["assets":assets])
+
+for assets in [mac, tv] {
+    let folder = assets + "/BrandMark.imageset"
+    catalog(folder, ["images": [["idiom":"universal", "filename":"mark.png"]]])
+    try! Data(contentsOf: URL(fileURLWithPath: "Design/GlassMark.png"))
+        .write(to: URL(fileURLWithPath: folder + "/mark.png"))
+}

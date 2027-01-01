@@ -47,7 +47,7 @@ struct Home: View {
     @EnvironmentObject private var store: Store
     @Namespace private var navigation
     #if targetEnvironment(simulator)
-    @State private var tab: SectionTab = ProcessInfo.processInfo.environment["PREVIEW_CCTV"] == "1" ? .cctv : .all
+    @State private var tab: SectionTab = .all
     #else
     @State private var tab = SectionTab.all
     #endif
@@ -70,19 +70,40 @@ struct Home: View {
                 Group {
                     if tab == .sources {
                         Sources(editor: $editor)
-                    } else if tab == .all && store.library.settings.sources.isEmpty {
+                    } else if tab == .all && store.library.settings.sources.isEmpty && !options.sites {
                         welcome
                     } else {
                         Browser(tab: tab, playing: $playing, options: $options, navigation: navigation).id(tab)
                     }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                #if os(tvOS)
+                // Extend the content's focus guide across the full page, even
+                // when a single collection sits to the left of the tab bar.
+                .focusSection()
+                #endif
             }
             #if os(tvOS)
             .focusScope(navigation)
+            .disabled(editor != nil)
+            .accessibilityHidden(editor != nil)
             #elseif os(macOS)
             .padding(.horizontal, 38).padding(.top, 28).padding(.bottom, 20)
             #elseif os(iOS)
             .padding(.horizontal, 52).padding(.vertical, 32)
+            #endif
+            #if os(tvOS)
+            if let item = editor {
+                Color.black.opacity(0.32).ignoresSafeArea()
+                    .accessibilityHidden(true)
+                Editor(existing: item.source, cancel: { editor = nil }) {
+                    editor = nil
+                    if item.source == nil { tab = .all }
+                }
+                .id(item.id)
+                .environment(\.isEnabled, true)
+                .zIndex(1)
+            }
             #endif
             #if os(macOS)
             if let playing {
@@ -90,17 +111,19 @@ struct Home: View {
             }
             #endif
         }
-        .foregroundStyle(.white)
-        .preferredColorScheme(.dark)
+        .foregroundStyle(Color.ink)
+        .preferredColorScheme(.light)
         .tint(.sea)
         .onChange(of: tab) { _, _ in options = ChannelOptions() }
         .task { await store.refreshAll(staleOnly: true) }
+        #if !os(tvOS)
         .sheet(item: $editor) { item in
             Editor(existing: item.source) {
                 editor = nil
                 if item.source == nil { tab = .all }
             }
         }
+        #endif
         #if !os(macOS)
         .fullScreenCover(item: $playing) { item in
             PlayerScreen(lineup: item, close: { playing = nil })
@@ -115,10 +138,7 @@ struct Home: View {
 
     private var header: some View {
         HStack(spacing: 0) {
-            HStack(spacing: u(9)) {
-                Mark().frame(width: u(34), height: u(34))
-                Text("LumaDial TV").font(.ui(size: u(22), weight: .bold, design: .rounded))
-            }.frame(maxWidth: .infinity, alignment: .leading)
+            Spacer(minLength: 0).frame(maxWidth: .infinity)
             GlassTabs(tab: $tab).layoutPriority(2)
             HStack(spacing: u(11)) {
                 if !store.busy.isEmpty { ProgressView().controlSize(.small) }
@@ -129,8 +149,6 @@ struct Home: View {
                 #endif
                 if tab == .sources {
                     SourceActions(editor: $editor)
-                } else if tab == .cctv && !store.library.channels.contains(where: \.isCCTV) {
-                    Action("添加订阅", "plus") { editor = EditorItem() }
                 } else if !store.library.settings.sources.isEmpty {
                     ChannelActions(tab: tab, options: $options)
                 }
@@ -150,7 +168,7 @@ struct Home: View {
                 GlassGroup {
                     HStack(spacing: u(14)) {
                         Action("添加订阅", "plus", primary: true) { editor = EditorItem() }
-                        Action("央视入口", "tv") { tab = .cctv }
+                        Action("官方直播页", "tv") { options.sites = true }
                     }
                 }.padding(.top, u(32))
             }.frame(minWidth: u(350), maxWidth: .infinity, alignment: .leading)

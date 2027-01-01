@@ -10,6 +10,7 @@ files = %w[App Core].flat_map do |dir|
 end
 resources = project.new_group("Resources","Resources")
 resources.new_file("Info.plist")
+wallpaper = resources.new_file("DesktopBackdrop.mov") if File.file?("Resources/DesktopBackdrop.mov")
 if Dir.exist?("Resources/Snapshots")
   snapshots = resources.new_file("Snapshots")
   snapshots.last_known_file_type = "folder"
@@ -19,6 +20,7 @@ lists = %w[Resources/CCTV.m3u Resources/Satellite.m3u].select { |path| File.file
   tv = platform == :tvos
   target = project.new_target(:application,name,platform,version)
   target.add_file_references(files)
+  target.resources_build_phase.add_file_reference(wallpaper) if wallpaper
   lists.each { |list| target.resources_build_phase.add_file_reference(list) }
   target.resources_build_phase.add_file_reference(snapshots) if snapshots
   target.resources_build_phase.add_file_reference(resources.new_file(tv ? "TV.xcassets" : "Mac.xcassets"))

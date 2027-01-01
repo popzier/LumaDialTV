@@ -32,6 +32,19 @@ Swift 包测试覆盖列表解析、来源管理、收藏、合并导出和选�
 
 ## 资源与工具
 
-`Scripts/Icons.swift` 生成两个平台的图标。只有需要重建工程时才需要 Ruby 和 `xcodeproj`，运行 `ruby Scripts/Project.rb` 会重写工程文件。它可以识别本机可选的 `Resources/CCTV.m3u`、`Resources/Satellite.m3u` 及 `Resources/Snapshots/`。个人资源已列入忽略规则。打包前检查工程引用与最终应用内容。
+`Scripts/Icons.swift` 生成两个平台的图标。原图位于 `Design/GlassMark.png`，图标重建不需要再次调用图像生成服务。只有需要重建工程时才需要 Ruby 和 `xcodeproj`，运行 `ruby Scripts/Project.rb` 会重写工程文件。它可以识别本机可选的 `Resources/CCTV.m3u`、`Resources/Satellite.m3u` 及 `Resources/Snapshots/`。个人资源已列入忽略规则。打包前检查工程引用与最终应用内容。
 
 iPad 预览脚本仅用于检查触摸和布局，预设需要 iOS 26 模拟器。正式目标为 tvOS 和 macOS。
+
+
+## 本机动态壁纸
+
+可将有权使用的无音轨视频保存为本机的 `Resources/DesktopBackdrop.mov`，再重新生成工程。此步骤需要 Ruby 的 `xcodeproj` 包。
+
+```sh
+# 将你自己的无音轨视频复制到 Resources/DesktopBackdrop.mov 后执行
+ruby Scripts/Project.rb
+bash Scripts/build.sh sim
+```
+
+首页会循环播放，退到后台或启用减少动态效果后暂停。没有此文件时使用纯灰背景。仓库忽略该文件，不包含 Apple 的系统壁纸。
