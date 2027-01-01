@@ -9,7 +9,7 @@
 <h1 align="center">LumaDial TV</h1>
 
 <p align="center">
-  <strong>A multi-source live TV player for Apple TV and Mac.</strong><br>
+  <strong>Live TV and Bilibili playback for Apple TV and Mac.</strong><br>
   Open a subscription collection to play. Press arrows to tune, or swipe through stills and click to confirm.
 </p>
 
@@ -23,6 +23,7 @@
 <p align="center">
   <a href="#apple-tv">Apple TV</a> ·
   <a href="#mac">Mac</a> ·
+  <a href="#bilibili">Bilibili setup</a> ·
   <a href="Docs/Usage.md">Usage</a> ·
   <a href="Docs/Development.md">Development</a> ·
   <a href="Docs/Architecture.md">Architecture</a> ·
@@ -32,16 +33,21 @@
 ## Interface and interaction
 
 - **Clear glass surfaces.** Rounded collection cards, translucent tabs and buttons, with subtle scale and brightness changes for focus. Native Liquid Glass on OS version 26 and later.
-- **Open a collection to play.** The Live page shows an icon, subscription name and channel count. Move focus across Live, Favorites and Sources to switch pages.
+- **Open a collection to play.** The Live page shows an icon, subscription name and channel count. Move focus across Live, Bilibili, Favorites and Sources to switch pages.
 - **Subscription management.** A centered list with individual enable, disable, refresh and removal actions. The tvOS glass editor preserves the background appearance and opens the system keyboard when an input is selected.
 - **Black glass icon.** Layered panes, silver rim reflections and separate foreground and background layers for Apple TV. See [Design/](Design/) for the source artwork.
 - **Optional motion background.** Supply your own silent local video, or use the static fallback. Apple system wallpapers are excluded. See the [setup guide](Docs/Development.md#本机动态壁纸).
+- **Bilibili.** QR sign-in, live keyword search, video search and multipart playback. The input sits to the left of the Live / Video segmented control. Confirm on the keyboard to search and select a result to watch. See [setup and limitations](Docs/Bilibili.md).
 
 ## App in action
 
 <p align="center">
   <a href="Docs/Showcase/home.png"><img src="Docs/Showcase/home.png" width="49%" alt="Current home screen with rounded glass collection cards and centered tabs"></a>
   <a href="Docs/Showcase/sources.png"><img src="Docs/Showcase/sources.png" width="49%" alt="Current subscription screen with a narrower centered glass list"></a>
+</p>
+<p align="center">
+  <a href="Docs/Showcase/bilibili-live.png"><img src="Docs/Showcase/bilibili-live.png" width="49%" alt="Bilibili live keyword search with the account name hidden"></a>
+  <a href="Docs/Showcase/bilibili-videos.png"><img src="Docs/Showcase/bilibili-videos.png" width="49%" alt="Compact Bilibili video results with the account name hidden"></a>
 </p>
 
 <p align="center"><sub>Screenshots show locally configured subscriptions and a motion background; the open-source version includes neither these subscriptions nor the system wallpaper video.</sub></p>
@@ -76,6 +82,19 @@ Add, disable and refresh subscriptions individually. Drag across the player to b
 If a player accepts only one subscription, open the share panel on the Mac and enable **开启局域网分享** (Share on the local network). Add the resulting M3U URL on your other device. Keep the Mac app running while clients refresh the playlist. Each device streams directly from the original provider.
 
 **Sharing is off by default.** The playlist is served over HTTP and can contain stream credentials. Use a trusted network, keep the URL private and stop sharing when finished.
+
+## Bilibili
+
+Open the Bilibili tab, choose **扫码登录** (QR sign-in), then scan and confirm with the Bilibili mobile app. Sign in separately on Apple TV and Mac. Credentials stay in each device's Keychain; signing out clears the local credentials.
+
+| Mode | Input and controls |
+| --- | --- |
+| Live search | Select Live, enter a keyword or streamer name, then confirm on the keyboard. Select a result to open the room; browse pages or return to recommendations and followed rooms |
+| Open a room directly | Enter a room number or a full `https://live.bilibili.com/ROOM_ID` link and confirm |
+| Video search | Select Video, enter a keyword and confirm. Selecting a card plays its first part immediately; BV IDs and full video links also work |
+| Parts and seeking | Swipe to preview parts and click to confirm. Swipe up to reveal the strip and down to dismiss it. With the strip hidden, click to open the progress panel; arrows seek by 10 seconds |
+
+Live playback has no seeking controls. Video playback currently uses compatible MP4 sources supplied by the service; not all quality levels, paid series or content requiring additional authorization are supported. Account sessions, private subscriptions and media URLs are excluded from the repository. Account names are hidden in the screenshots. See the [full setup and limitations](Docs/Bilibili.md).
 
 ## More features
 
